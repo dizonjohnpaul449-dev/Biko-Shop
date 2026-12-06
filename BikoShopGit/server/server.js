@@ -12,7 +12,10 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173'
+    origin: [
+        'http://localhost:5173',
+        'https://bikoshop-4ux18pgh2-dizonjohnpaul449-dev.vercel.app'
+    ]
 }));
 
 app.use(express.json());
