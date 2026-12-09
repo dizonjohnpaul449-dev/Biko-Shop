@@ -13,13 +13,15 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
     process.env.CLIENT_URL,
     'https://bikoshop.vercel.app',
+    'https://biko-shop-client.vercel.app',
     'http://localhost:5173'
 ]
     .filter(Boolean)
     .map((origin) => origin.trim().replace(/\/$/, '')); // drop trailing slashes
 
-// Also allow this project's Vercel preview URLs (they change on every deploy)
-const previewPattern = /^https:\/\/bikoshop-[a-z0-9-]+-dizonjohnpaul449-dev\.vercel\.app$/;
+// Also allow your frontend's Vercel deployment URLs (they change on every deploy),
+// e.g. biko-shop-client-7krpoc99a-dizonjohnpaul449-dev.vercel.app or bikoshop-xxxx-dizonjohnpaul449-dev.vercel.app
+const previewPattern = /^https:\/\/biko-?shop[a-z0-9-]*-dizonjohnpaul449-dev\.vercel\.app$/;
 
 app.use(cors({
     origin: (origin, callback) => {
@@ -27,7 +29,8 @@ app.use(cors({
         if (!origin || allowedOrigins.includes(origin) || previewPattern.test(origin)) {
             return callback(null, true);
         }
-        return callback(new Error(`CORS blocked: ${origin}`));
+        // Don't throw: just leave the CORS headers off so the browser blocks it
+        return callback(null, false);
     },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
