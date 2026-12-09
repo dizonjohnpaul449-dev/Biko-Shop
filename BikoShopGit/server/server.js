@@ -14,11 +14,15 @@ const PORT = process.env.PORT || 5000;
 app.use(cors({
     origin: [
         'http://localhost:5173',
-        'https://bikoshop-4ux18pgh2-dizonjohnpaul449-dev.vercel.app'
-    ]
+        'https://bikoshop.vercel.app',
+        'https://bikoshop-1cnlxqp75-dizonjohnpaul449-dev.vercel.app'
+    ],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 app.use(express.json());
+
 
 // API routes
 app.use('/api/products', productRoutes);
