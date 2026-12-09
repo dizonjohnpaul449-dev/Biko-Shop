@@ -1,15 +1,18 @@
-﻿import 'dotenv/config';
+
+import 'dotenv/config';
 import { Pool } from 'pg';
 
 const pool = new Pool({
-    host: process.env.host,
-    port: Number(process.env.port),
-    user: process.env.user,
-    password: process.env.password,
-    database: process.env.database,
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 5432),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+
     ssl: {
         rejectUnauthorized: false
     },
+
     connectionTimeoutMillis: 10000
 });
 
