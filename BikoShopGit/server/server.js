@@ -11,11 +11,15 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
+const allowedOrigins = [
+    process.env.CLIENT_URL,
+    'https://bikoshop.vercel.app',
+    'https://bikoshop-1cnlxqp75-dizonjohnpaul449-dev.vercel.app',
+    'http://localhost:5173'
+].filter(Boolean);
+
 app.use(cors({
-    origin: [
-        'https://bikoshop.vercel.app',
-        'https://bikoshop-1cnlxqp75-dizonjohnpaul449-dev.vercel.app'
-    ],
+    origin: allowedOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
