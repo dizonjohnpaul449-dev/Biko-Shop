@@ -14,15 +14,28 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
     process.env.CLIENT_URL,
     'https://bikoshop.vercel.app',
-    'https://bikoshop-1cnlxqp75-dizonjohnpaul449-dev.vercel.app',
     'http://localhost:5173'
-].filter(Boolean);
+].filter(Boolean).map(o => o.replace(/\/$/, '')); // strip trailing slashes
 
-app.use(cors({
-    origin: allowedOrigins,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-}));
+const corsOptions = {
+    origin: (origin, callback) => {
+        // allow tools like curl/Postman (no origin), listed origins, and your Vercel previews
+        if (
+            !origin ||
+            allowedOrigins.includes(origin) ||
+            /^https:\/\/bikoshop-[a-z0-9-]+-dizonjohnpaul449-dev\.vercel\.app$/.test(origin)
+        ) {
+            return callback(null, true);
+        }
+        return callback(new Error(`CORS blocked: ${origin}`));
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions)); // make sure preflights always get the headers
 
 app.use(express.json());
 
