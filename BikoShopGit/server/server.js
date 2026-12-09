@@ -1,4 +1,3 @@
-
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
@@ -15,30 +14,29 @@ const allowedOrigins = [
     process.env.CLIENT_URL,
     'https://bikoshop.vercel.app',
     'http://localhost:5173'
-].filter(Boolean).map(o => o.replace(/\/$/, '')); // strip trailing slashes
+]
+    .filter(Boolean)
+    .map((origin) => origin.trim().replace(/\/$/, '')); // drop trailing slashes
 
-const corsOptions = {
+// Also allow this project's Vercel preview URLs (they change on every deploy)
+const previewPattern = /^https:\/\/bikoshop-[a-z0-9-]+-dizonjohnpaul449-dev\.vercel\.app$/;
+
+app.use(cors({
     origin: (origin, callback) => {
-        // allow tools like curl/Postman (no origin), listed origins, and your Vercel previews
-        if (
-            !origin ||
-            allowedOrigins.includes(origin) ||
-            /^https:\/\/bikoshop-[a-z0-9-]+-dizonjohnpaul449-dev\.vercel\.app$/.test(origin)
-        ) {
+        // no origin = curl/Postman/server-to-server, allow it
+        if (!origin || allowedOrigins.includes(origin) || previewPattern.test(origin)) {
             return callback(null, true);
         }
         return callback(new Error(`CORS blocked: ${origin}`));
     },
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     optionsSuccessStatus: 204
-};
-
-app.use(cors(corsOptions));
-app.options('*', cors(corsOptions)); // make sure preflights always get the headers
+}));
+// cors() above already answers OPTIONS preflights, so no app.options('*') is needed
+// (and '*' crashes on Express 5).
 
 app.use(express.json());
-
 
 // API routes
 app.use('/api/products', productRoutes);
