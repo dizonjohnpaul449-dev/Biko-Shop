@@ -12,10 +12,10 @@ Fullero, Jerald P. | Frontend Developer and Documentation | 50%
 
 ## Tech Stack
 
-- Client: React with Vite
-- Server: Node.js with Express
-- Database: Supabase (PostgreSQL)
-- Hosting: Vercel
+- **Client:** React with Vite
+- **Server:** Node.js with Express
+- **Database:** Supabase (PostgreSQL)
+- **Hosting:** Vercel
 
 ## Database Structure
 
@@ -109,13 +109,13 @@ VITE_API_URL=http://localhost:5000/api
 mostly on the server connection | for it to be successfully connected
 
 ## Screenshots
-will be in my reflection
+Sample Screenshots: 
 
 ### Product list
-![Product list](docs/list.png)
+![Product list](https://github.com/dizonjohnpaul449-dev/Biko-Shop/blob/main/list.png?raw=true)
 
 ### Add product form
-![Add product form](docs/form.png)
+![Add product form](docs/form.png](https://github.com/dizonjohnpaul449-dev/Biko-Shop/blob/main/form.png?raw=true)
 
 ### Mobile view
-<img src="docs/mobile.png" alt="Mobile view" width="390">
+![Mobile view](https://github.com/dizonjohnpaul449-dev/Biko-Shop/blob/main/mobile.png?raw=true)
