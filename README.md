@@ -115,7 +115,7 @@ Sample Screenshots:
 ![Product list](https://github.com/dizonjohnpaul449-dev/Biko-Shop/blob/main/list.png?raw=true)
 
 ### Add product form
-![Add product form](docs/form.png](https://github.com/dizonjohnpaul449-dev/Biko-Shop/blob/main/form.png?raw=true)
+![Add product form](docs/form.png](https://github.com/dizonjohnpaul449-dev/Biko-Shop/blob/main/form.png?raw=true))
 
 ### Mobile view
 ![Mobile view](https://github.com/dizonjohnpaul449-dev/Biko-Shop/blob/main/mobile.png?raw=true)
