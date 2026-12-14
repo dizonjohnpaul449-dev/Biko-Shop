@@ -19,8 +19,7 @@ const allowedOrigins = [
     .filter(Boolean)
     .map((origin) => origin.trim().replace(/\/$/, '')); // drop trailing slashes
 
-// Also allow your frontend's Vercel deployment URLs (they change on every deploy),
-// e.g. biko-shop-client-7krpoc99a-dizonjohnpaul449-dev.vercel.app or bikoshop-xxxx-dizonjohnpaul449-dev.vercel.app
+// Also allow frontend's Vercel deployment URLs
 const previewPattern = /^https:\/\/biko-?shop[a-z0-9-]*-dizonjohnpaul449-dev\.vercel\.app$/;
 
 app.use(cors({
@@ -36,8 +35,6 @@ app.use(cors({
     allowedHeaders: ['Content-Type', 'Authorization'],
     optionsSuccessStatus: 204
 }));
-// cors() above already answers OPTIONS preflights, so no app.options('*') is needed
-// (and '*' crashes on Express 5).
 
 app.use(express.json());
 
